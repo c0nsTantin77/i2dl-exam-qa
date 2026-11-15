@@ -200,6 +200,20 @@
           "answer": "**5.8** **Per-pixel classification** — assigning a class label to **every pixel**. **5.9** $\\hat C\\times H\\times W$, where $\\hat C$ is the **number of classes** (one channel per class, same spatial size as the input).",
           "extend": "Segmentation = dense per-pixel labels; output has one channel per class at full resolution.",
           "tags": []
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 8.1"
+          ],
+          "q": "A model learns to predict a labeled scalar robotic grasp-quality score from a voxel grid and grasp parameters. Classify the learning task.",
+          "answer": "Supervised regression: labeled scores provide supervision, and the predicted target is continuous.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Supervised vs unsupervised",
+            "Regression"
+          ]
         }
       ]
     },
@@ -465,6 +479,20 @@
             "Data augmentation",
             "Dataset splits",
             "i.i.d. / distribution"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 4.1"
+          ],
+          "q": "How does $k$-fold cross-validation estimate generalization while using most data for training?",
+          "answer": "Split into $k$ approximately equal folds. Train $k$ separate times, using $k-1$ folds for training and a different held-out fold for validation each time. Average the $k$ validation scores.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Dataset splits",
+            "Overfitting"
           ]
         }
       ]
@@ -1022,6 +1050,20 @@
           "tags": [
             "Overfitting",
             "Data augmentation"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 7.2"
+          ],
+          "q": "Give two concrete ways to expand a small code fine-tuning dataset.",
+          "answer": "Collect appropriately usable public code and descriptions from repositories; generate and validate synthetic code-description pairs with a coding model. Another option is semantics-preserving augmentation such as consistent variable renaming.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Data augmentation",
+            "Overfitting"
           ]
         }
       ]

@@ -54,10 +54,6 @@ const popTags = [...tagCounts.entries()]
   .map(([t, n]) => ({ t, n }));
 
 const recentUpdates = (updates as { date: string; text: string }[]).slice(0, 3);
-// UTM tags so friend-shared visits show up in GA4 as source/medium
-// "share / referral" (campaign "friend"), instead of blending into Direct.
-const shareText =
-  "Hey! Just found the best I2DL exam-prep tool — check it out: https://c0nsTantin77.github.io/i2dl-exam-qa/?utm_source=share&utm_medium=referral&utm_campaign=friend";
 ---
 
 <Layout title="I2DL Exam Q&A · TUM IN2346">
@@ -67,46 +63,19 @@ const shareText =
         <TumLogo />
         <span class="kicker">Technische Universität München · IN2346</span>
       </div>
-      <h1>Introduction to Deep Learning</h1>
-      <ul class="hero-points">
-        <li>
-          <div class="hp-head"><span class="hp-ic">🔎</span><span class="hp-t">Search by concept</span></div>
-          <span class="hp-d">Follow one idea across every chapter.</span>
-        </li>
-        <li>
-          <div class="hp-head"><span class="hp-ic">✅</span><span class="hp-t">Interactive quizzes</span></div>
-          <span class="hp-d">Pick. Check. Then see why.</span>
-        </li>
-        <li>
-          <div class="hp-head"><span class="hp-ic">🤖</span><span class="hp-t">AI practice</span></div>
-          <span class="hp-d">Fresh questions for every concept.</span>
-        </li>
-      </ul>
-      <div class="hero-cta">
-        <p class="hero-cta-text">
-          <b>Free, for every TUM student.</b> Built to help you master I2DL. If it helps — pass it on.
-        </p>
-        <div class="hero-cta-pills">
-          <button class="share-pill" type="button" data-share={shareText}>
-            <span class="share-ic" aria-hidden="true">🔗</span><span class="share-txt">Share with a friend</span>
-          </button>
-          <a class="share-pill" href="https://github.com/c0nsTantin77/i2dl-exam-qa" target="_blank" rel="noopener">
-            <span class="share-ic" aria-hidden="true">⭐</span><span>Star on GitHub</span>
-          </a>
-          <a class="share-pill doner" href="https://buymeacoffee.com/c0ns77" target="_blank" rel="noopener">
-            <span class="share-ic" aria-hidden="true">🥙</span><span>Buy me a Döner</span>
-          </a>
-        </div>
-      </div>
-      <p class="hero-retention">
-        💾 Your progress stays yours: <a href={url("/review")}>download a backup anytime</a>.
-        To keep I2DL free, cloud progress is deleted after 180 days without a successful sign-in or
-        sync; your account stays available.
-      </p>
+      <p class="editorial-eyebrow">YOUR DEEP LEARNING STUDY SPACE</p>
+      <h1>A little more clarity.<br /><em>One concept at a time.</em></h1>
+      <p class="editorial-intro">Your companion for Introduction to Deep Learning. Work through past exams, connect the ideas, and make room for what comes next.</p>
+      <nav class="study-actions" aria-label="Start studying">
+        <a class="primary-action" href={url("/review")}>Continue reviewing <span aria-hidden="true">↗</span></a>
+        <a class="secondary-action" href={`${url("/exams")}?e=SS26`}>Explore SS26 <span aria-hidden="true">→</span></a>
+      </nav>
+      <p class="editorial-meta">{totalQ} questions <span>·</span> {totalTopics} concepts <span>·</span> {examCards.length} exam sets</p>
     </div>
   </header>
 
   <main class="hub">
+    <div class="section-heading"><span>Find your next question</span><span class="section-aside">A small step, every day.</span></div>
     <GlobalSearch client:load totalQ={totalQ} />
 
     <section class="poptags">
@@ -138,6 +107,7 @@ const shareText =
       </p>
     </details>
 
+    <div class="section-heading library-heading"><span>Your library</span><a href={url("/review")}>Review progress →</a></div>
     <div class="view-toggle" role="tablist" aria-label="Browse by">
       <button type="button" class="vt-btn active" data-view="chapters" aria-selected="true">By chapter</button>
       <button type="button" class="vt-btn" data-view="exams" aria-selected="false">By exam</button>
@@ -185,8 +155,8 @@ const shareText =
 
     {
       recentUpdates.length > 0 && (
-        <details class="updates collapsible" open>
-          <summary class="collapse-head"><span>📣 Recent updates</span></summary>
+        <details class="updates collapsible">
+          <summary class="collapse-head"><span>Recent updates</span></summary>
           <ul class="up-list">
             {recentUpdates.map((u) => (
               <li>
@@ -199,8 +169,8 @@ const shareText =
       )
     }
 
-    <details class="how collapsible" open>
-      <summary class="collapse-head"><span>🧭 How to use this deck</span></summary>
+    <details class="how collapsible">
+      <summary class="collapse-head"><span>How to use this deck</span></summary>
       <div class="how-grid">
         <div class="how-col">
           <h3>🔎 Find</h3>
@@ -231,7 +201,7 @@ const shareText =
 
     <section class="feedback" id="feedback">
       <div class="feedback-text">
-        <span class="feedback-title">💬 Feedback &amp; issues</span>
+        <span class="feedback-title">Feedback &amp; issues</span>
         <span class="feedback-sub">Spotted a wrong answer or have a suggestion? It goes straight to the author.</span>
       </div>
       <div class="feedback-actions">
@@ -241,8 +211,8 @@ const shareText =
     </section>
 
     <p class="hubnote">
-      All 7 chapters complete — {totalQ} questions across {totalTopics} knowledge points, from 12
-      past exams + the course summary.
+      All 7 chapters complete — {totalQ} questions across {totalTopics} knowledge points, from {examCards.length}
+      exam sets + the course summary.
     </p>
   </main>
 

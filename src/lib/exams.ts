@@ -7,6 +7,7 @@ export const EXAM_NAMES: Record<string, string> = {
   SS22: "SoSe 2022",
   SS23: "SoSe 2023",
   SS24: "SoSe 2024",
+  SS26: "SoSe 2026",
   SS25: "SoSe 2025",
   WS21: "WiSe 2021/22",
   WS22: "WiSe 2022/23",

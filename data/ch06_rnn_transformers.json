@@ -365,6 +365,34 @@
           "tags": [
             "RNN"
           ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 6.1"
+          ],
+          "q": "Write a vanilla RNN state update and output equation, ignoring nonlinearities, and define the symbols.",
+          "answer": "$h_t=W_{hh}h_{t-1}+W_{xh}x_t+b_h$, $o_t=W_{ho}h_t+b_o$. Here $h_t$ is current hidden state, $h_{t-1}$ previous hidden state, $x_t$ current input, and the matrices map hidden-to-hidden, input-to-hidden and hidden-to-output respectively.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "RNN",
+            "Exploding gradient"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 6.2"
+          ],
+          "q": "Give two reasons a vanilla RNN is less suitable than a Transformer for training on long captions.",
+          "answer": "Recurrent dependence prevents parallel processing across timesteps. Distant information passes through many recurrent steps, making long-term dependencies difficult and exposing gradients to vanishing or explosion. Self-attention directly connects distant tokens.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "RNN",
+            "Exploding gradient"
+          ]
         }
       ]
     },
@@ -558,6 +586,20 @@
             "Tanh",
             "LSTM",
             "ResNet / skip connections"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 6.3"
+          ],
+          "q": "Name the three LSTM gates and explain each role.",
+          "answer": "Forget gate: retain or discard previous cell-state information. Input gate: control how much candidate information enters the cell state. Output gate: control how much cell-state information is exposed through the hidden state.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "LSTM",
+            "Sigmoid"
           ]
         }
       ]
@@ -947,6 +989,34 @@
             "Attention",
             "Positional encoding"
           ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 2.8"
+          ],
+          "q": "What mask does a left-to-right Transformer decoder use, and why is it needed during training?",
+          "answer": "A triangular causal mask permits attention only to the current and earlier positions. Training receives the full target sequence, so masking prevents future-token leakage and matches autoregressive inference.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Transformer",
+            "Attention"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 6.4"
+          ],
+          "q": "Let $q=k_1=[1,1,0,0]$, $k_2=[0,0,1,1]$, $d_k=4$, $v_1=10$, $v_2=2$. Find scaled attention scores, the larger weight, and whether the output exceeds 6.",
+          "answer": "Dot products are $[2,0]$; divide by $\\sqrt4=2$ to obtain scores $[1,0]$. Softmax gives $[e/(e+1),1/(e+1)]$. The weight on $v_1$ exceeds one half, so the output $(10e+2)/(e+1)\\approx7.85$ is greater than 6.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Transformer",
+            "Attention"
+          ]
         }
       ]
     },
@@ -1048,6 +1118,73 @@
             "Transformer",
             "Attention",
             "Positional encoding"
+          ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.7"
+          ],
+          "q": "Which positional-encoding statements are correct?",
+          "answer": "All four statements describe the standard original architectures.",
+          "options": [
+            {
+              "text": "Self-attention is permutation-equivariant, so token order needs an explicit signal.",
+              "correct": true
+            },
+            {
+              "text": "The original Transformer uses fixed sine and cosine positional encodings.",
+              "correct": true
+            },
+            {
+              "text": "The original Transformer adds position encodings to token embeddings.",
+              "correct": true
+            },
+            {
+              "text": "The original Vision Transformer uses learned position embeddings.",
+              "correct": true
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Positional encoding",
+            "Transformer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "language-models",
+      "title": "Language Models & Tokenization",
+      "recap": "Pretraining learns transferable sequence representations. BPE balances vocabulary size and sequence length; BERT uses bidirectional context.",
+      "questions": [
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 7.3"
+          ],
+          "q": "Give one BPE advantage over word tokens and one over character tokens.",
+          "answer": "Against word tokens, subwords represent rare or unseen words with a manageable vocabulary. Against character tokens, common sequences are merged into fewer, more meaningful tokens, shortening sequences.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Language models",
+            "Tokenization"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 7.4"
+          ],
+          "q": "Name and explain one original BERT pretraining task.",
+          "answer": "Masked language modeling predicts masked tokens using both left and right context. Alternatively, next-sentence prediction classifies whether a second sentence follows the first in the original text.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Language models",
+            "Tokenization"
           ]
         }
       ]

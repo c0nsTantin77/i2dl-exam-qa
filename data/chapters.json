@@ -1,14 +1,70 @@
 {
   "course": "Introduction to Deep Learning (IN2346)",
-  "subtitle": "TUM · Exam Q&A Review",
-  "exams": ["SS20", "SS21", "WS21", "SS22", "WS22", "SS23", "WS23", "SS24", "WS24", "SS25", "WS26", "Mock"],
+  "subtitle": "TUM 路 Exam Q&A Review",
+  "exams": [
+    "SS20",
+    "SS21",
+    "WS21",
+    "SS22",
+    "WS22",
+    "SS23",
+    "WS23",
+    "SS24",
+    "WS24",
+    "SS25",
+    "WS26",
+    "SS26",
+    "Mock"
+  ],
   "chapters": [
-    {"id": "ch01", "roman": "I",   "title": "Machine Learning Basics",      "file": "ch01_ml_basics.json", "status": "ready"},
-    {"id": "ch02", "roman": "II",  "title": "Neural Networks",              "file": "ch02_neural_networks.json", "status": "ready"},
-    {"id": "ch03", "roman": "III", "title": "Convolutions",                 "file": "ch03_convolutions.json", "status": "ready"},
-    {"id": "ch04", "roman": "IV",  "title": "Optimization",                 "file": "ch04_optimization.json", "status": "ready"},
-    {"id": "ch05", "roman": "V",   "title": "Popular Architectures",        "file": "ch05_architectures.json", "status": "ready"},
-    {"id": "ch06", "roman": "VI",  "title": "RNNs & Transformers",          "file": "ch06_rnn_transformers.json", "status": "ready"},
-    {"id": "ch07", "roman": "VII", "title": "Appendix: Matrix Calculus",    "file": "ch07_appendix_calculus.json", "status": "ready"}
+    {
+      "id": "ch01",
+      "roman": "I",
+      "title": "Machine Learning Basics",
+      "file": "ch01_ml_basics.json",
+      "status": "ready"
+    },
+    {
+      "id": "ch02",
+      "roman": "II",
+      "title": "Neural Networks",
+      "file": "ch02_neural_networks.json",
+      "status": "ready"
+    },
+    {
+      "id": "ch03",
+      "roman": "III",
+      "title": "Convolutions",
+      "file": "ch03_convolutions.json",
+      "status": "ready"
+    },
+    {
+      "id": "ch04",
+      "roman": "IV",
+      "title": "Optimization",
+      "file": "ch04_optimization.json",
+      "status": "ready"
+    },
+    {
+      "id": "ch05",
+      "roman": "V",
+      "title": "Popular Architectures",
+      "file": "ch05_architectures.json",
+      "status": "ready"
+    },
+    {
+      "id": "ch06",
+      "roman": "VI",
+      "title": "RNNs & Transformers",
+      "file": "ch06_rnn_transformers.json",
+      "status": "ready"
+    },
+    {
+      "id": "ch07",
+      "roman": "VII",
+      "title": "Appendix: Matrix Calculus",
+      "file": "ch07_appendix_calculus.json",
+      "status": "ready"
+    }
   ]
 }

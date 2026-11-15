@@ -183,6 +183,20 @@
               "value": 723
             }
           ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 2.3"
+          ],
+          "q": "With $h=w_1x+b_1$ and $\\hat y=w_2h+b_2$, write the output in terms of $x$. What does omitting activations imply?",
+          "answer": "$\\hat y=w_2w_1x+w_2b_1+b_2$. It is affine (called linear in the grading scheme). Multiple affine layers collapse into a single affine layer and cannot represent nonlinear relationships.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Fully-connected",
+            "Activation functions"
+          ]
         }
       ]
     },
@@ -612,6 +626,62 @@
             "Backpropagation",
             "Convolution",
             "ResNet / skip connections"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 2.1"
+          ],
+          "q": "Describe the computational graph of $f(x)=\\mathrm{ReLU}(w_1x_1+w_2x_2+b)$.",
+          "answer": "Multiply $w_1$ with $x_1$ and $w_2$ with $x_2$. Add both products and $b$, then apply one ReLU to obtain $f(x)$. Inputs and parameters are separate nodes.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Backpropagation",
+            "ReLU"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 3.1"
+          ],
+          "q": "An autoencoder has $z=Wx+b$, $\\hat y=\\sigma(z)$ and $L=\\frac12\\sum_i(\\hat y_i-y_i)^2$. Let $x=[1,0]^T$, $W=[(1,0);(-1,1);(-1,1);(1,0)]$, $b=[-1,1,1,-1]^T$, and $y=[1,0,0,1]^T$. Compute the loss and gradients with respect to $\\hat y,b,W$.",
+          "answer": "$z=0$ and $\\hat y=[1/2,1/2,1/2,1/2]^T$, giving $L=1/2$. The output gradient is $\\hat y-y=[-1/2,1/2,1/2,-1/2]^T$. Since $\\sigma\\prime(0)=1/4$, $\\partial L/\\partial b=\\partial L/\\partial z=[-1/8,1/8,1/8,-1/8]^T$. Finally $\\partial L/\\partial W=(\\partial L/\\partial z)x^T$: its first column is that vector and its second column is zero.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Backpropagation",
+            "ReLU"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 3.2"
+          ],
+          "q": "For $L_{mask}=\\frac12\\sum_i m_i(\\hat y_i-y_i)^2$ and $m=[1,1,0,0]^T$, derive the output gradient and interpret the mask.",
+          "answer": "$\\partial L_{mask}/\\partial\\hat y_i=m_i(\\hat y_i-y_i)$. Only the first two pixels contribute supervised gradients; the other two have zero direct loss gradient. This is a supervision mask, not dropout.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Backpropagation",
+            "ReLU"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 8.4"
+          ],
+          "q": "Early layers of a deep encoder barely update while training loss improves slowly. Name and explain the phenomenon.",
+          "answer": "Vanishing gradients. Backpropagation repeatedly multiplies derivatives through the chain rule; when their effective magnitudes are below one, gradients shrink toward the input, so shallow layers receive tiny updates.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Backpropagation",
+            "ReLU"
           ]
         }
       ]
@@ -1714,6 +1784,20 @@
           "tags": [
             "Regularization",
             "Loss functions"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 2.4"
+          ],
+          "q": "What initial softmax cross-entropy loss is expected for a well-initialized classifier with $C$ classes?",
+          "answer": "Approximately $-\\ln(1/C)=\\ln C$, when predicted probabilities are approximately uniform.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Loss functions",
+            "Softmax"
           ]
         }
       ]

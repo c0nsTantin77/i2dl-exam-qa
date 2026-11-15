@@ -361,6 +361,82 @@
             "Convolution",
             "Parameter counting"
           ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.6"
+          ],
+          "q": "In a standard convolution, what does one learned filter do?",
+          "answer": "One filter has shape input-channels × kernel-height × kernel-width and sums contributions across input channels.",
+          "options": [
+            {
+              "text": "Spans all output channels and one input channel.",
+              "correct": false
+            },
+            {
+              "text": "Spans all input channels and produces one output channel.",
+              "correct": true
+            },
+            {
+              "text": "Operates on only one input channel.",
+              "correct": false
+            },
+            {
+              "text": "Produces one output channel per input channel.",
+              "correct": false
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Convolution",
+            "Parameter counting"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 5.3"
+          ],
+          "q": "For valid stride-one convolution of $I=[(0,0,1,1);(0,0,1,1);(1,1,0,0);(1,1,0,0)]$, the upstream gradient is $G=[(1,2,3);(4,5,6);(7,8,9)]$. Compute the gradient of the kernel top-left element.",
+          "answer": "$\\partial L/\\partial K_{1,1}=\\sum_{i,j=1}^3G_{ij}I_{ij}=3+6+7+8=24$. The derivative uses the top-left $3\\times3$ input patch; the final gradient is a scalar.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Convolution",
+            "Parameter counting"
+          ],
+          "calc": [
+            {
+              "label": "Kernel gradient",
+              "value": 24
+            }
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 5.4"
+          ],
+          "q": "A convolution has $k=5$, stride 1, padding 0, 3 input channels and 16 output channels. Its output is $16\\times16$ spatially. Find input size and parameter count including biases.",
+          "answer": "$16=(H-5)+1$, so the input is $20\\times20$. Parameters: $16(3\\cdot5^2+1)=1216$.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Convolution",
+            "Parameter counting"
+          ],
+          "calc": [
+            {
+              "label": "Input side length",
+              "value": 20
+            },
+            {
+              "label": "Parameter count",
+              "value": 1216
+            }
+          ]
         }
       ]
     },
@@ -701,6 +777,34 @@
             "Convolution",
             "Fully-connected",
             "Classic architectures"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 2.6"
+          ],
+          "q": "Ignoring boundaries, how does shifting an image affect a stride-one convolution output?",
+          "answer": "The output shifts by the same amount and direction: translation equivariance. The same filter weights are used at each spatial position. Equivariance is not invariance.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Convolution",
+            "Fully-connected"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 8.2"
+          ],
+          "q": "Design a feature encoder for a 3D voxel grid used in grasp scoring. Why avoid a purely fully-connected encoder?",
+          "answer": "Use stacked 3D convolutions, activations and spatial pooling, followed by global pooling or flattening to a feature vector. Combine it with grasp features in a scoring MLP. Local connectivity and shared kernels exploit spatial structure with fewer parameters than dense connections over the whole grid.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Convolution",
+            "Fully-connected"
           ]
         }
       ]
@@ -1323,6 +1427,34 @@
           "extend": "Rows of opposite sign with a zero middle row = vertical gradient ⇒ detects horizontal edges.",
           "tags": [
             "Convolution"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 5.1"
+          ],
+          "q": "Use stride 1, no padding and no kernel flip. For $I=[(0,0,1,1);(0,0,1,1);(1,1,0,0);(1,1,0,0)]$ and $K=[(-1,1);(-1,1)]$, compute the output and identify the feature.",
+          "answer": "The output is $[(0,2,0);(0,0,0);(0,-2,0)]$. This detects vertical edges: the upper transition has response $+2$, while the opposite-polarity lower transition has response $-2$.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Convolution",
+            "Weight initialization"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 5.2"
+          ],
+          "q": "For the vertical-edge kernel $K=[(-1,1);(-1,1)]$, what does ReLU discard? Give a kernel that detects the discarded feature after ReLU.",
+          "answer": "ReLU removes negative responses, losing vertical edges of the opposite polarity. Use $-K=[(1,-1);(1,-1)]$ (or any positive multiple of it).",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Convolution",
+            "Weight initialization"
           ]
         }
       ]

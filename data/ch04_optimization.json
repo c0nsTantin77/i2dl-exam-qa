@@ -701,6 +701,102 @@
             "Momentum",
             "Learning rate"
           ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.1"
+          ],
+          "q": "Batch size in SGD: which statements are correct?",
+          "answer": "For a fixed dataset, larger batches mean fewer updates per epoch. Averaging more examples usually reduces gradient variance.",
+          "options": [
+            {
+              "text": "Available compute and memory limit the usable batch size.",
+              "correct": true
+            },
+            {
+              "text": "Larger batches give a lower-variance estimate of the full-batch gradient.",
+              "correct": true
+            },
+            {
+              "text": "Larger batches produce more parameter updates per epoch.",
+              "correct": false
+            },
+            {
+              "text": "Small batches introduce noise that can help escape saddles or poor local minima.",
+              "correct": true
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Optimizers",
+            "Adam"
+          ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.2"
+          ],
+          "q": "Which statements about optimizers are true?",
+          "answer": "RMSprop uses an exponential moving average. Momentum has a velocity per parameter, and Adam corrects initialization bias.",
+          "options": [
+            {
+              "text": "RMSprop uses a cumulative sum of every past squared gradient, increasing the effective learning rate for stable gradients.",
+              "correct": false
+            },
+            {
+              "text": "Momentum accumulates an exponentially weighted sum of past gradients.",
+              "correct": true
+            },
+            {
+              "text": "Momentum uses one scalar velocity shared by all parameters.",
+              "correct": false
+            },
+            {
+              "text": "Adam corrects bias caused by zero-initialized moment estimates.",
+              "correct": true
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Optimizers",
+            "Adam"
+          ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.4"
+          ],
+          "q": "Which are advantages of classical Newton optimization?",
+          "answer": "Curvature can accelerate local convergence, but Hessian storage and solving the Newton system are expensive. Practical damped Newton variants can use step sizes or line search.",
+          "options": [
+            {
+              "text": "Very low memory use.",
+              "correct": false
+            },
+            {
+              "text": "It can converge in fewer iterations.",
+              "correct": true
+            },
+            {
+              "text": "Very low computation per iteration.",
+              "correct": false
+            },
+            {
+              "text": "The classical full Newton step does not require a learning-rate parameter.",
+              "correct": true
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Optimizers",
+            "Adam"
+          ]
         }
       ]
     },
@@ -1123,6 +1219,52 @@
           "extend": "Overfitting a tiny batch is the standard smoke test that training works end-to-end.",
           "tags": [
             "Overfitting"
+          ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.5"
+          ],
+          "q": "Training accuracy is 99% and validation accuracy is 70%. Which intervention is least likely to close the gap?",
+          "answer": "The gap suggests overfitting. Increasing capacity alone is least likely to address it.",
+          "options": [
+            {
+              "text": "Increase model capacity.",
+              "correct": true
+            },
+            {
+              "text": "Collect training data or augment it.",
+              "correct": false
+            },
+            {
+              "text": "Use early stopping.",
+              "correct": false
+            },
+            {
+              "text": "Add dropout.",
+              "correct": false
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Overfitting",
+            "Regularization"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 4.2"
+          ],
+          "q": "A network cannot drive its loss near zero on a single training sample. What should you investigate?",
+          "answer": "A training-pipeline or configuration problem: labels, loss, implementation, gradient flow, optimizer updates, learning rate, or insufficient capacity even for one sample. This is not primarily a generalization test.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Overfitting",
+            "Regularization"
           ]
         }
       ]
@@ -1624,6 +1766,34 @@
             "Overfitting",
             "CNN"
           ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 4.4"
+          ],
+          "q": "For standard (not inverted) dropout with drop probability $p$, describe training and inference scaling.",
+          "answer": "During training each activation is independently set to zero with probability $p$, without rescaling survivors. During inference all activations are retained and multiplied by $1-p$ to match the training expectation.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Dropout",
+            "Regularization"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 4.5"
+          ],
+          "q": "How does inverted dropout change this scaling?",
+          "answer": "During training multiply surviving activations by $1/(1-p)$. At inference disable dropout and apply no further scaling.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Dropout",
+            "Regularization"
+          ]
         }
       ]
     },
@@ -2050,6 +2220,20 @@
               "value": 6
             }
           ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 4.6"
+          ],
+          "q": "Over which axes does Batch Normalization compute statistics for tensors shaped $(B,D)$ and $(B,C,H,W)$?",
+          "answer": "For $(B,D)$, reduce over $B$ separately for each feature. For $(B,C,H,W)$, reduce over $(B,H,W)$ separately for each channel.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Batch normalization",
+            "Normalization"
+          ]
         }
       ]
     },
@@ -2252,6 +2436,20 @@
             "Tanh",
             "Weight initialization"
           ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 2.5"
+          ],
+          "q": "Why initialize weights carefully? Give an activation appropriate for Xavier and for Kaiming initialization.",
+          "answer": "Preserve signal variance across layers so activations and gradients do not vanish or explode. Xavier: tanh or sigmoid. Kaiming: ReLU or Leaky ReLU. Merely saying “break symmetry” does not capture the full grading criterion.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Weight initialization",
+            "ReLU"
+          ]
         }
       ]
     },
@@ -2399,6 +2597,52 @@
           "extend": "LR too high → overshoot/diverge; too low → crawl / stuck. Tune or schedule between the extremes.",
           "tags": [
             "Learning rate"
+          ]
+        },
+        {
+          "type": "mc",
+          "freq": 1,
+          "sources": [
+            "SS26 1.3"
+          ],
+          "q": "What is grid search?",
+          "answer": "Grid search evaluates combinations of hyperparameters using validation performance.",
+          "options": [
+            {
+              "text": "A search over candidate hyperparameter values.",
+              "correct": true
+            },
+            {
+              "text": "A method guaranteed to find the global loss minimum.",
+              "correct": false
+            },
+            {
+              "text": "A dataset splitting method.",
+              "correct": false
+            },
+            {
+              "text": "An optimizer that learns network weights by gradient descent.",
+              "correct": false
+            }
+          ],
+          "extend": "Answer provenance: independently reasoned from course concepts. The supplied SS26 grading scheme does not include the multiple-choice answer key.",
+          "tags": [
+            "Learning rate",
+            "Optimizers"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 4.3"
+          ],
+          "q": "Why use a higher learning rate early and a lower one later?",
+          "answer": "Large early steps make faster progress when far from a good solution. Smaller later steps refine parameters near a minimum and reduce overshooting and oscillation.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Learning rate",
+            "Optimizers"
           ]
         }
       ]
@@ -2589,6 +2833,34 @@
             "Overfitting",
             "Autoencoder",
             "Transfer learning"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 7.1"
+          ],
+          "q": "Why can a language model pretrained on natural language be fine-tuned for code generation?",
+          "answer": "Pretraining learns syntax, contextual representations and long-range sequence dependencies that also help model structured code. These abilities transfer even when the original pretraining task was not code generation.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Transfer learning",
+            "Autoencoder"
+          ]
+        },
+        {
+          "type": "open",
+          "freq": 1,
+          "sources": [
+            "SS26 8.3"
+          ],
+          "q": "A well-designed 3D encoder is poorly trained and limits grasp scoring. How can you obtain a better encoder?",
+          "answer": "Use transfer learning from a stronger pretrained 3D backbone, or pretrain the encoder using additional (possibly unlabeled) 3D data before fine-tuning. This supplies useful representations beyond the limited grasp-scoring dataset.",
+          "extend": "Answer adapted from the SS26 official grading scheme; wording condensed for revision.",
+          "tags": [
+            "Transfer learning",
+            "Autoencoder"
           ]
         }
       ]

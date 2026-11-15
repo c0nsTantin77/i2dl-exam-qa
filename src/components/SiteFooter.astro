@@ -13,11 +13,12 @@ const rows = [...coverage.per_exam].sort((a, b) => b.pct - a.pct);
         <h4>Sources</h4>
         <p class="src-line">
           <span class="src">SS25</span> SoSe 2025 endterm, <span class="src">WS24</span> WiSe
-          2024/25 endterm, … — all 12 TUM IN2346 endterms (SS20–SS25, WS21–WS26, Mock)
+          2024/25 endterm, … — 13 TUM IN2346 exam sets (SS20–SS26, WS21–WS26, Mock)
           plus the <span class="src">Summary</span> course summary.
         </p>
         <div class="coverage">
-          <h4>Coverage</h4>
+          <h4>Legacy coverage audit</h4>
+          <p>SS26 adds 43 revision questions. The historical coverage figures below exclude SS26.</p>
           <p>
             <b>{coverage.overall_pct}%</b> of past-exam questions are cited directly ({
               coverage.cited
@@ -34,7 +35,7 @@ const rows = [...coverage.per_exam].sort((a, b) => b.pct - a.pct);
         <h4>About</h4>
         <p>
           Revision deck for <b>Introduction to Deep Learning (IN2346)</b>, TU&nbsp;München.
-          Answers follow the <b>official sample solutions</b>; for variant phrasings the
+          Answers follow the <b>official sample solutions</b> where available; SS26 multiple-choice answers are independently reasoned and marked accordingly. For variant phrasings the
           scoring points are merged. Items tagged <span class="src-ai">AI-generated</span> are
           model-written practice and are not from past exams.
         </p>
